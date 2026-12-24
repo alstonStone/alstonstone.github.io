@@ -5,7 +5,7 @@ title: Home
 # Hi, I'm Alston.
 
 <div class="centered-image">
-  <img src="{{ '/assets/images/profile-placeholder.svg' | relative_url }}" alt="A placeholder photo of you" width="220">
+  <img src="{{ '/assets/images/Self_Pixel_Animation.gif' | relative_url }}" alt="Pixel art portrait of Alston" width="216" height="216">
 </div>
 
 Welcome to my website/blog! Check out my

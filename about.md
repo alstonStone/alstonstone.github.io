@@ -6,7 +6,7 @@ permalink: /about/
 # About Me
 
 <div class="centered-image">
-  <img src="{{ '/assets/images/profile-placeholder.svg' | relative_url }}" alt="A placeholder photo of you" width="220">
+  <img src="{{ '/assets/images/Self_pixel_still.png' | relative_url }}" alt="Pixel art portrait of Alston" width="216" height="216">
 </div>
 
 Replace this with a short bio: who you are, what you do, and what you're
