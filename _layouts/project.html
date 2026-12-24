@@ -2,9 +2,21 @@
 layout: default
 ---
 <h1>{{ page.title }}</h1>
-{% if page.status %}<p class="project-status">{{ page.status }}</p>{% endif %}
+<p class="project-status">{{ page.status }}{% if page.status and page.date %} &middot; {% endif %}{{ page.date | date: "%B %-d, %Y" }}</p>
+{% if page.game %}
+<!-- A project with a "game:" line gets the playable game here instead of its picture.
+     The game itself only downloads once someone presses play. -->
+<div class="game">
+  <iframe src="{{ page.game | relative_url }}" title="Play {{ page.title }}" allow="autoplay; fullscreen; gamepad" allowfullscreen></iframe>
+  <div class="game-caption">
+    <div class="game-controls">{% if page.controls %}{{ page.controls | markdownify }}{% endif %}</div>
+    <a href="{{ page.game | relative_url }}" target="_blank">Open in new tab</a>
+  </div>
+</div>
+{% else %}
 <div class="centered-image">
   <img src="{{ page.image | relative_url }}" alt="{{ page.title }}" width="400">
 </div>
+{% endif %}
 {{ content }}
 <p><a href="{{ '/projects/' | relative_url }}">&larr; All projects</a></p>

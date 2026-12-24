@@ -1,9 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-mode="{{ site.default_mode | default: 'light' }}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{% if page.title %}{{ page.title }} - {% endif %}{{ site.title }}</title>
+  <!-- Applies a visitor's saved dark/light choice before the page is drawn,
+       so it never flashes the wrong colors. -->
+  <script>
+    try {
+      var savedMode = localStorage.getItem('mode');
+      if (savedMode) document.documentElement.dataset.mode = savedMode;
+    } catch (e) {}
+  </script>
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
 </head>
 <body>
@@ -16,5 +24,6 @@
       </div>
     </main>
   </div>
+  <script src="{{ '/assets/js/mode.js' | relative_url }}"></script>
 </body>
 </html>

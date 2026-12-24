@@ -4,7 +4,12 @@
 1. Upload a picture to `assets/images/projects/`.
 2. Copy any file in `_projects/` (e.g. `example-project-one.md`), rename it,
    and edit the top section (title, date, status, image path) and the text.
-3. Commit. The Projects page updates itself - no other file to touch.
+3. For a playable PICO-8 game, put its HTML export in `games/your-game/` and add
+   two lines to the top section (leave them out for a normal project):
+
+       game: /games/your-game/your-game.html
+       controls: Press **X** to jump.
+4. Commit. The Projects page and home page update themselves - no other file to touch.
 
 ## Add a blog post
 Create `_posts/YYYY-MM-DD-title.md` starting with:
@@ -27,4 +32,4 @@ set `baseurl: "/repo"` in `_config.yml`.
 ## Folders
 - `_layouts/` page templates   - `_includes/nav.html` the sidebar (edit once)
 - `_posts/` blog posts         - `_projects/` one file per project
-- `assets/` CSS and images     - `_config.yml` site settings
+- `assets/` CSS, images, JS     - `_config.yml` site settings

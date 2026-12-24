@@ -10,6 +10,9 @@
      5. Main content   - headings, paragraphs, links, images
      6. Blog specific  - styles just for the list of blog posts
      7. Small screens  - adjustments for narrow / mobile windows
+     8. Projects       - the grid of project pictures
+     9. Games          - the playable game on a project page
+    10. Dark mode      - the dark colors, and the button that switches them
    ========================================================================== */
 
 
@@ -269,4 +272,124 @@ img {
   margin: 0;
   color: var(--color-text-muted);
   font-size: 0.9rem;
+}
+
+
+/* 9. Games
+   -----------------------------------------------------------------------
+   The playable game on a project page. At 540px tall, PICO-8 draws its
+   128x128 screen at exactly 4x, so the pixels stay sharp. The "- 70px"
+   leaves room for its pause/sound buttons in narrow windows. */
+.game {
+  --game-height: min(540px, 100cqw - 70px);
+  container-type: inline-size;   /* 100cqw below = the width of this box */
+  margin: 1.5rem 0;
+}
+
+.game iframe {
+  display: block;
+  width: 100%;
+  height: var(--game-height);
+  border: 0;
+  background-color: #222222;     /* same as the game page, so there's no flash */
+
+  /* PICO-8 leaves the bottom 5% empty. Trim it off and round the corners. */
+  clip-path: inset(0 0 5% 0 round 6px);
+  margin-bottom: calc(var(--game-height) * -0.05);
+}
+
+.game-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--spacing);
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+}
+
+.game-caption a {
+  flex-shrink: 0;
+}
+
+.game-controls {
+  color: var(--color-text-muted);
+}
+
+.game-controls p {
+  margin: 0;
+}
+
+/* Touch screens: taller, to fit PICO-8's on-screen buttons under the game. */
+@media (pointer: coarse) {
+  .game iframe {
+    height: min(100cqw + 250px, 85vh);
+    clip-path: inset(0 round 6px);
+    margin-bottom: 0;
+  }
+}
+
+
+/* 10. Dark mode
+   -----------------------------------------------------------------------
+   Same variables as section 1, with dark values. They take over whenever
+   the page's <html> tag says data-mode="dark". */
+:root[data-mode="dark"] {
+  color-scheme: dark;            /* dark scrollbars too */
+  --color-background: #181817;
+  --color-sidebar-background: #20201f;
+  --color-text: #e4e4e2;
+  --color-text-muted: #a1a19d;
+  --color-border: #383836;
+  --color-link: #82b4f2;
+  --color-link-visited: #c2a6ee;
+}
+
+.sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.sidebar-header h2 {
+  margin: 0;
+}
+
+.mode-button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin: -8px -4px -8px 0;      /* bigger to tap without making the header taller */
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.mode-button:hover {
+  background-color: var(--color-border);
+  color: var(--color-text);
+}
+
+.mode-button svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Show the sun in dark mode and the moon in light mode. */
+.mode-button .icon-sun,
+[data-mode="dark"] .mode-button .icon-moon {
+  display: none;
+}
+
+[data-mode="dark"] .mode-button .icon-sun {
+  display: block;
 }

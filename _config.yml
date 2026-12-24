@@ -1,6 +1,10 @@
 # _config.yml - site-wide settings. (Restart `jekyll serve` after editing.)
 title: Alston Stone
 
+# The look first-time visitors see: dark or light.
+# The button in the sidebar switches it, and the site remembers their choice.
+default_mode: dark
+
 # Leave empty for a user site (username.github.io).
 # For a project site, set to "/your-repo-name".
 baseurl: ""
